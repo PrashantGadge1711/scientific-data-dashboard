@@ -135,7 +135,7 @@ contactForm.addEventListener("submit", (e) => {
 
   const knowledge = [
     {
-      k: ["what", "do", "about", "who", "nexyara"],
+      k: ["what", "do", "who", "nexyara"],
       a: "NEXYARA AI Enterprise builds autonomous, secure, and scalable AI systems — from predictive analytics to fully autonomous agents. Our motto: Intelligent Solutions. Limitless Future. 🚀",
     },
     {
