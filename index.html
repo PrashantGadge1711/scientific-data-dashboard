@@ -4,10 +4,174 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Scientific Data Dashboard — explore, visualize and export experimental datasets."
+    />
     <title>Scientific Data Dashboard</title>
+    <style>
+      :root {
+        --bg: #060b1a;
+        --accent: #38bdf8;
+        --accent-2: #a855f7;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+      }
+
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        padding: 2rem;
+        text-align: center;
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        background: radial-gradient(
+            60rem 60rem at 20% 15%,
+            rgba(56, 189, 248, 0.18),
+            transparent 60%
+          ),
+          radial-gradient(
+            50rem 50rem at 80% 85%,
+            rgba(168, 85, 247, 0.18),
+            transparent 60%
+          ),
+          var(--bg);
+        animation: splash-in 0.5s ease-out both;
+      }
+
+      #splash .orbit {
+        position: relative;
+        width: 108px;
+        height: 108px;
+      }
+
+      #splash .orbit span {
+        position: absolute;
+        inset: 0;
+        border: 2px solid transparent;
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 1.6s linear infinite;
+      }
+
+      #splash .orbit span:nth-child(2) {
+        inset: 16px;
+        border-top-color: var(--accent-2);
+        animation-duration: 2.4s;
+        animation-direction: reverse;
+      }
+
+      #splash .orbit span:nth-child(3) {
+        inset: 32px;
+        border-top-color: #22d3ee;
+        animation-duration: 3.2s;
+      }
+
+      #splash .core {
+        position: absolute;
+        inset: 46px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        filter: blur(1px);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      #splash h1 {
+        margin: 0;
+        font-size: clamp(1.6rem, 4vw, 2.6rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      #splash p {
+        margin: 0;
+        max-width: 34rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      #splash .tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      #splash .tags b {
+        padding: 0.3rem 0.75rem;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.08);
+        color: var(--text);
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.85;
+        }
+        50% {
+          transform: scale(1.15);
+          opacity: 1;
+        }
+      }
+
+      @keyframes splash-in {
+        from {
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #splash,
+        #splash * {
+          animation: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="splash">
+        <div class="orbit">
+          <span></span>
+          <span></span>
+          <span></span>
+          <div class="core"></div>
+        </div>
+        <h1>Scientific Data Dashboard</h1>
+        <p>
+          Preparing your workspace — upload experiments, explore interactive
+          charts, and export publication-ready reports.
+        </p>
+        <div class="tags">
+          <b>Visualize</b>
+          <b>Analyze</b>
+          <b>Export</b>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
